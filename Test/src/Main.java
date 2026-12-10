@@ -4,6 +4,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner inputScanner = new Scanner(System.in);
         ProjectList asd = new ProjectList();
+        GUItest Window = new GUItest();
         while (true) {
             home(asd, inputScanner);
         }

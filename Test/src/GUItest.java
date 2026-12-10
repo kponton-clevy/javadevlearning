@@ -1,23 +1,41 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.Color;
 
-public class GUItest extends JFrame {
-
-    public static void main(String[] args) {
-        new GUItest();
-    }
-    //\\
-    private JTextField testfield = new JTextField(20);
-    public GUItest() {
-        initialise();
-    }
-    public void initialise() {
-        this.setTitle("Project manageur");
-        this.setBounds(0, 0, 1000, 500);
-        this.setLocationRelativeTo(null);
+public class GUItest extends JFrame{
+    GUItest(){
+        //Set up la fenetre
+        this.setTitle("Test 1 2 1 2");
+        this.setSize(400,400);//Taille fenetre
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setVisible(true);
-        this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        //\\
-        this.setLayout(new BorderLayout());
+
+        //Set up le bouton
+        JButton winbutton = new JButton("TKT");
+        winbutton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new GUItest();
+            }
+        });
+
+        //Set up le panel
+        JPanel winpanel = new JPanel();
+        winpanel.add(winbutton);
+        this.setContentPane(winpanel);
+        winpanel.setBackground(Color.pink);//change la couleur (new color(r,g,b) pour RGB)
+
+        //Set up logo //HS
+        //ImageIcon imageicon = new ImageIcon("images.jpg");
+        //this.setIconImage(imageicon.getImage());
+
+        //set up le Label
+        JLabel testlabel = new JLabel();
+        testlabel.setText("hello world");
+        this.add(testlabel);
+
+
     }
 }
