@@ -7,8 +7,56 @@ import java.awt.event.ActionListener;
 public class MainWindow extends JFrame {
     MainWindow() {
         createMainWindow();//Set up la fenetre
-        Border border = BorderFactory.createLineBorder(Color.MAGENTA,10);
         //
+        ImageIcon image = new ImageIcon("Test/images.png");
+        JLabel label = new JLabel();
+        label.setIcon(image);
+        label.setVerticalAlignment(JLabel.CENTER);
+        label.setHorizontalAlignment(JLabel.CENTER);
+        //
+        JPanel magentaPanel = new JPanel();
+        magentaPanel.setBackground(Color.magenta);
+        magentaPanel.setBounds(0,0, 350,350);
+        JLabel a = new  JLabel("negga!");
+        magentaPanel.add(a);
+        magentaPanel.setLayout(null);
+        a.setBounds(0,0,500,50);
+        a.setFont(new Font("MV Boli",Font.PLAIN,25));
+        //
+        JPanel bluePanel = new JPanel();
+        bluePanel.setBackground(Color.blue);
+        bluePanel.setBounds(350,0,350,350);
+        bluePanel.setLayout(new BorderLayout());
+        bluePanel.add(label);
+        //
+        JPanel pinkPanel = new JPanel();
+        pinkPanel.setBackground(Color.pink);
+        pinkPanel.setBounds(0,350,700,350);
+        JButton button = new JButton();
+        button.setText("hello world!!");
+        button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("Hello world!!");
+            }
+        });
+        pinkPanel.add(button);
+        //
+        this.add(magentaPanel);
+        this.add(bluePanel);
+        this.add(pinkPanel);
+        this.setVisible(true);//rande la fenetre visible
+    }
+
+    void createMainWindow() {
+        this.setTitle("Main window");//nom de la fenetre
+        this.setSize(700, 775);//Taille de la fenetre
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setResizable(false);
+        this.setLayout(null);
+    }
+    void createLabel(){
+        Border border = BorderFactory.createLineBorder(Color.MAGENTA,10);
         JLabel label = new JLabel();//cree un label
         label.setText("NIGGY!!!");//ajoute du text au label
         this.add(label);
@@ -24,17 +72,7 @@ public class MainWindow extends JFrame {
         label.setVerticalAlignment(JLabel.CENTER);//position vertical des composent dans le label
         label.setHorizontalAlignment(JLabel.CENTER);//position horisontal des composent dans le label
         //label.setBounds(0,0,250,250);//change la position du label si le layout est =null
-        //
-        this.setVisible(true);//rande la fenetre visible
     }
-
-    void createMainWindow() {
-        this.setTitle("Main window");//nom de la fenetre
-        this.setSize(700, 700);//Taille de la fenetre
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        //this.setLayout(null);
-    }
-
     JButton createButton() {
         JButton button = new JButton();
         button.setText("hello world");
