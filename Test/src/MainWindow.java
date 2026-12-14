@@ -4,11 +4,31 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class MainWindow extends JFrame {
+public class MainWindow extends JFrame implements ActionListener{
+    JButton butt;
+    ImageIcon image = new ImageIcon("Test/images.png");
     MainWindow() {
         createMainWindow();//Set up la fenetre
         //
-        ImageIcon image = new ImageIcon("Test/images.png");
+        butt = new JButton();
+        butt.setBounds(100,100,320,120);
+        butt.setText("button");
+        butt.setFocusable(false);
+        //butt.setEnabled(false);
+        //butt.addActionListener(e -> System.out.println("ngy!"));
+        butt.addActionListener(this);
+        //
+        this.add(butt);
+        this.setVisible(true);//rande la fenetre visible
+    }
+    void createMainWindow() {
+        this.setTitle("Main window");//nom de la fenetre
+        this.setSize(700, 775);//Taille de la fenetre
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setResizable(true);
+        this.setLayout(null);
+    }
+    void createPanel(){
         JLabel label = new JLabel();
         label.setIcon(image);
         label.setVerticalAlignment(JLabel.CENTER);
@@ -41,19 +61,9 @@ public class MainWindow extends JFrame {
             }
         });
         pinkPanel.add(button);
-        //
         this.add(magentaPanel);
         this.add(bluePanel);
         this.add(pinkPanel);
-        this.setVisible(true);//rande la fenetre visible
-    }
-
-    void createMainWindow() {
-        this.setTitle("Main window");//nom de la fenetre
-        this.setSize(700, 775);//Taille de la fenetre
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setResizable(false);
-        this.setLayout(null);
     }
     void createLabel(){
         Border border = BorderFactory.createLineBorder(Color.MAGENTA,10);
@@ -73,9 +83,11 @@ public class MainWindow extends JFrame {
         label.setHorizontalAlignment(JLabel.CENTER);//position horisontal des composent dans le label
         //label.setBounds(0,0,250,250);//change la position du label si le layout est =null
     }
-    JButton createButton() {
-        JButton button = new JButton();
-        button.setText("hello world");
-        return button;
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if(e.getSource()==butt){
+            System.out.println("hello world");
+        }
     }
 }
