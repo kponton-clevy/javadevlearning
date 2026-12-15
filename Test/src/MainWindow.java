@@ -1,89 +1,66 @@
 import javax.swing.*;
 import javax.swing.border.Border;
+import javax.swing.plaf.ColorUIResource;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import static java.awt.Color.black;
+import static java.awt.SystemColor.text;
+
 public class MainWindow extends JFrame implements ActionListener{
     JButton butt;
-    ImageIcon image = new ImageIcon("Test/images.png");
+    JLabel label;
+    JPanel panel1;
+    JPanel panel2;
     MainWindow() {
         createMainWindow();//Set up la fenetre
         //
-        butt = new JButton();
-        butt.setBounds(100,100,320,120);
-        butt.setText("button");
-        butt.setFocusable(false);
-        //butt.setEnabled(false);
-        //butt.addActionListener(e -> System.out.println("ngy!"));
-        butt.addActionListener(this);
+        butt = button("hello world",100,100,150,100,this);
+        panel1 = panel(Color.BLACK,10,10,100,100,"black");
+        panel2 = panel(Color.gray,120,10,100,100,"gray");
+        label = label("clevy",0,0,100,100,Color.pink);
         //
-        this.add(butt);
+        //this.add(butt);
+        this.add(panel1);
+        this.add(panel2);
+        this.add(label("clevy",0,0,100,100,Color.pink));
         this.setVisible(true);//rande la fenetre visible
     }
     void createMainWindow() {
         this.setTitle("Main window");//nom de la fenetre
-        this.setSize(700, 775);//Taille de la fenetre
+        this.setSize(700, 700);//Taille de la fenetre
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(true);
-        this.setLayout(null);
+        this.setLayout(new FlowLayout());
     }
-    void createPanel(){
-        JLabel label = new JLabel();
-        label.setIcon(image);
-        label.setVerticalAlignment(JLabel.CENTER);
-        label.setHorizontalAlignment(JLabel.CENTER);
-        //
-        JPanel magentaPanel = new JPanel();
-        magentaPanel.setBackground(Color.magenta);
-        magentaPanel.setBounds(0,0, 350,350);
-        JLabel a = new  JLabel("negga!");
-        magentaPanel.add(a);
-        magentaPanel.setLayout(null);
-        a.setBounds(0,0,500,50);
-        a.setFont(new Font("MV Boli",Font.PLAIN,25));
-        //
-        JPanel bluePanel = new JPanel();
-        bluePanel.setBackground(Color.blue);
-        bluePanel.setBounds(350,0,350,350);
-        bluePanel.setLayout(new BorderLayout());
-        bluePanel.add(label);
-        //
-        JPanel pinkPanel = new JPanel();
-        pinkPanel.setBackground(Color.pink);
-        pinkPanel.setBounds(0,350,700,350);
+    JButton button(String Text,int xPosition,int yPosition,int width,int height,ActionListener actionListener){
         JButton button = new JButton();
-        button.setText("hello world!!");
-        button.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                System.out.println("Hello world!!");
-            }
-        });
-        pinkPanel.add(button);
-        this.add(magentaPanel);
-        this.add(bluePanel);
-        this.add(pinkPanel);
+        button.setText(Text);
+        button.setFocusable(false);
+        button.addActionListener(actionListener);
+        return button;
     }
-    void createLabel(){
-        Border border = BorderFactory.createLineBorder(Color.MAGENTA,10);
-        JLabel label = new JLabel();//cree un label
-        label.setText("NIGGY!!!");//ajoute du text au label
-        this.add(label);
-        ImageIcon image = new ImageIcon("Test/images.png");// assigne image a mon image
-        label.setIcon(image);//ajoute un image au label
-        label.setHorizontalTextPosition(JLabel.CENTER);//change la position horisontal du text dans le label
-        label.setVerticalTextPosition(JLabel.CENTER);//change la position verticale du text dans le label
-        label.setForeground(Color.YELLOW);//choisi la couleur du text
-        label.setFont(new Font("MV Boli",Font.PLAIN,60));//choisi le style du text
-        label.setBackground(Color.pink);//change la couleur du background
-        label.setOpaque(true);//rande la couleur du background visible
-        label.setBorder(border);//cree un bordure a notre label
-        label.setVerticalAlignment(JLabel.CENTER);//position vertical des composent dans le label
-        label.setHorizontalAlignment(JLabel.CENTER);//position horisontal des composent dans le label
-        //label.setBounds(0,0,250,250);//change la position du label si le layout est =null
+    JLabel label(String text,int xPosition,int yPosition,int width,int height,Color color) {
+        JLabel label = new JLabel();
+        label.setText(text);
+        label.setFont(new Font("MV Boli",Font.PLAIN,20));
+        label.setBounds(xPosition,yPosition,width,height);
+        label.setOpaque(true);
+        label.setBackground(color);
+        label.setVerticalTextPosition(JLabel.CENTER);
+        label.setHorizontalTextPosition(JLabel.CENTER);
+        return label;
     }
-
+    JPanel panel(Color backgroundcolor,int xPosition,int yPosition,int wilth,int height,String borderText){
+        JPanel panel = new JPanel();
+        Border border = BorderFactory.createTitledBorder(borderText);
+        //panel.setBounds(xPosition,yPosition,wilth,height);
+        panel.setBackground(backgroundcolor);
+        panel.setBorder(border);
+        panel.setPreferredSize(new Dimension(300,300));
+        return panel;
+    }
     @Override
     public void actionPerformed(ActionEvent e) {
         if(e.getSource()==butt){
