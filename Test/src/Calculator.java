@@ -34,9 +34,9 @@ public class Calculator extends JFrame {
                 buttonsTab[a].addActionListener(new additionLisner());
             }else if (stringTab[a] == "-") {
                 buttonsTab[a].addActionListener(new soustractionLisner());
-            }else if (stringTab[a] == "/") {
-                buttonsTab[a].addActionListener(new multiplicationLisner());
             }else if (stringTab[a] == "*") {
+                buttonsTab[a].addActionListener(new multiplicationLisner());
+            }else if (stringTab[a] == "/") {
                 buttonsTab[a].addActionListener(new divisionLisner());
             }else{
                 buttonsTab[a].addActionListener(new numLisner());
