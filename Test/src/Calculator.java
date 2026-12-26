@@ -21,7 +21,6 @@ public class Calculator extends JFrame {
         this.setTitle("calculator");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
-        this.setVisible(true);
         //
         for(int a = 0; a < stringTab.length; a++){
             System.out.println(stringTab[a] + " initiate");
@@ -43,6 +42,7 @@ public class Calculator extends JFrame {
             }
             panel.add(buttonsTab[a]);
         }
+        this.setVisible(true);
     }
     class numLisner implements ActionListener{
         @Override
